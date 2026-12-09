@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-09",
+  "totalImported": 428,
+  "byLevel": {
+    "A1": 72,
+    "A2": 72,
+    "B1": 71,
+    "B2": 71,
+    "C1": 71,
+    "C2": 71
+  },
+  "registers": {
+    "familier": 5,
+    "courant": 412,
+    "soutenu": 11
+  },
+  "withExamples": 362,
+  "citations": [
+    {
+      "name": "FLELex / Beacco (UCLouvain)",
+      "url": "https://cental.uclouvain.be/cefrlex/flelex/",
+      "citation": "François, T., Gala, N., Watrin, P. & Fairon, C. (2014). FLELex: a graded lexical resource for French foreign learners. LREC 2014. / Pintard, A. & François, T. (2020). READI Workshop, pp. 85–92.",
+      "license": "Free for research & teaching (attribution required)"
+    },
+    {
+      "name": "Wiktionary (vi, en, fr)",
+      "url": "https://vi.wiktionary.org/",
+      "citation": "Wiktionary contributors (vi.wiktionary.org, en.wiktionary.org, fr.wiktionary.org). Vietnamese French entries incorporate data from the Free Vietnamese Dictionary Project (Hồ Ngọc Đức).",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
