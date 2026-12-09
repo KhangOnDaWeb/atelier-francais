@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Français — Dịch Việt/Anh–Pháp, Phân tích Ngữ pháp & Từ điển CEFR A1–C2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A5F'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='32'%3EFr%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Ứng dụng học tiếng Pháp cho người Việt và người dùng tiếng Anh: dịch trên màn hình, phân tích ngữ cảnh từng từ & cấu trúc ngữ pháp tiếng Pháp, từ điển chuẩn quốc tế A1–C2 phân biệt cấp độ đối đáp, cùng Flashcard và mini-game ôn tập hằng ngày." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Fr</div>
+        <div>
+          <div class="brand-name">Atelier Français</div>
+          <div class="brand-sub" id="brand-sub">Học tiếng Pháp theo ngữ cảnh &amp; cấp độ CEFR</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-nav="translator" id="nav-translator">Dịch &amp; Phân tích câu</button>
+        <button class="nav-tab" data-nav="dictionary" id="nav-dictionary">Từ điển A1–C2</button>
+        <button class="nav-tab" data-nav="scenarios" id="nav-scenarios">Cấp độ &amp; Đối đáp</button>
+        <button class="nav-tab" data-nav="practice" id="nav-practice">Ôn tập &amp; Trò chơi</button>
+      </nav>
+
+      <div class="topbar-controls">
+        <span class="streak-chip" id="header-streak" title="Chuỗi ngày học &amp; XP hôm nay">🔥 0 ngày · 0 XP</span>
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ giao diện">
+          <button class="lang-btn active" data-ui-lang="vi" id="lang-vi-btn">VI</button>
+          <button class="lang-btn" data-ui-lang="en" id="lang-en-btn">EN</button>
+        </div>
+        <button class="icon-btn" id="theme-toggle-btn" title="Đổi chế độ Sáng / Tối" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: TRANSLATOR & CONTEXTUAL GRAMMAR ANALYZER -->
+    <section class="view-panel active" id="view-translator" aria-labelledby="trans-title">
+      <div class="section-header">
+        <h1 id="trans-title">Dịch trên màn hình &amp; Phân tích ngữ cảnh</h1>
+      </div>
+
+      <div class="translator-grid">
+        <div class="card">
+          <div class="lang-bar">
+            <div class="lang-select-group">
+              <label for="src-lang" class="meta-label" id="src-lang-label">Ngôn ngữ nguồn</label>
+              <select id="src-lang" class="select-input"></select>
+              <button type="button" class="btn btn-sm" id="swap-lang-btn">⇄ Đổi chiều</button>
+              <label for="dst-lang" class="meta-label" id="dst-lang-label">Ngôn ngữ đích</label>
+              <select id="dst-lang" class="select-input"></select>
+            </div>
+          </div>
+
+          <textarea id="translator-input" class="textarea-input" rows="4"></textarea>
+
+          <div class="translator-actions">
+            <label class="toggle-inline">
+              <input type="checkbox" id="online-assist-cb" />
+              <span id="online-assist-text">Hỗ trợ dịch trực tuyến cho câu tự do</span>
+            </label>
+            <div class="row-gap">
+              <button type="button" class="btn" id="clear-btn">Xóa</button>
+              <button type="button" class="btn btn-primary" id="translate-btn">Dịch &amp; Phân tích</button>
+            </div>
+          </div>
+
+          <div class="sample-strip">
+            <div class="sample-header">
+              <span class="sample-title" id="sample-lessons-title">Câu mẫu theo bài học</span>
+              <div class="pill-group" id="sample-topics"></div>
+            </div>
+            <div class="sample-chips" id="sample-chips"></div>
+          </div>
+        </div>
+
+        <div class="card" id="translator-output-card"></div>
+      </div>
+
+      <div id="translator-analysis-area"></div>
+    </section>
+
+    <!-- VIEW 2: CEFR A1-C2 DICTIONARY -->
+    <section class="view-panel" id="view-dictionary" aria-labelledby="dict-title">
+      <div class="section-header">
+        <h2 id="dict-title">Từ điển tiếng Pháp theo chuẩn quốc tế CEFR (A1 – C2)</h2>
+        <p id="dict-subtitle"></p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <input type="search" id="dict-search" class="search-input" />
+          <span class="muted" id="dict-count" style="font-size:13px;font-weight:600;"></span>
+        </div>
+        <div class="filter-row">
+          <div class="pill-group" id="dict-level-pills"></div>
+          <span class="secondary" id="cefr-level-desc" style="font-size:13px;"></span>
+        </div>
+        <div class="filter-row">
+          <div class="pill-group" id="dict-reg-pills"></div>
+        </div>
+      </div>
+
+      <div class="dict-layout">
+        <div class="dict-list" id="dict-list"></div>
+        <div class="dict-detail" id="dict-detail"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SPEECH LEVELS & RESPONSE GUIDE -->
+    <section class="view-panel" id="view-scenarios" aria-labelledby="scenarios-title">
+      <div class="section-header">
+        <h2 id="scenarios-title">Cẩm nang Cấp độ Ngôn ngữ &amp; Cách Đối đáp Người Pháp</h2>
+        <p id="scenarios-subtitle"></p>
+      </div>
+      <div class="scenarios-grid" id="scenarios-grid"></div>
+    </section>
+
+    <!-- VIEW 4: DAILY PRACTICE & MINI-GAMES -->
+    <section class="view-panel" id="view-practice" aria-labelledby="practice-title">
+      <div class="section-header">
+        <h2 id="practice-title">Ôn tập hằng ngày &amp; Trò chơi tiếng Pháp</h2>
+        <p id="practice-subtitle"></p>
+      </div>
+
+      <div class="progress-banner" id="practice-stats"></div>
+      <div class="subtabs" id="practice-subtabs"></div>
+      <div id="practice-stage"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="translator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
