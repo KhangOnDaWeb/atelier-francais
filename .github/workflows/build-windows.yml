@@ -1,0 +1,117 @@
+name: Build Windows App (Tauri)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'data.js'
+      - 'translator.js'
+      - 'verbs.js'
+      - 'app.js'
+      - 'data/**'
+      - 'desktop/**'
+      - '.github/workflows/build-windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: 'desktop/src-tauri -> target'
+
+      - name: Install Tauri CLI & stage frontend assets
+        working-directory: desktop
+        run: |
+          npm install
+          npm run prepare-dist
+
+      - name: Build Tauri Windows installers (NSIS & MSI)
+        working-directory: desktop
+        run: npx tauri build --bundles nsis,msi
+
+      - name: Collect release binaries
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+
+          $nsis = Get-ChildItem -Path "desktop/src-tauri/target/release/bundle/nsis" -Filter "*.exe" | Select-Object -First 1
+          if (-not $nsis) { throw "NSIS installer .exe not found" }
+          Copy-Item $nsis.FullName "release-assets/Atelier-Francais-Setup-Windows-x64.exe"
+
+          $msi = Get-ChildItem -Path "desktop/src-tauri/target/release/bundle/msi" -Filter "*.msi" | Select-Object -First 1
+          if ($msi) {
+            Copy-Item $msi.FullName "release-assets/Atelier-Francais-Windows-x64.msi"
+          }
+
+          $portable = "desktop/src-tauri/target/release/atelier-francais.exe"
+          if (-not (Test-Path $portable)) { throw "Portable .exe not found" }
+          Copy-Item $portable "release-assets/Atelier-Francais-Portable-Windows-x64.exe"
+
+          Get-ChildItem release-assets | Format-Table Name, Length
+
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: atelier-francais-windows-x64
+          path: release-assets/*
+
+      - name: Publish GitHub Release (windows-latest)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = "windows-latest"
+          $notes = @'
+          ## Atelier Français — Ứng dụng Windows (Tauri v2)
+
+          Bản ứng dụng Windows gọn nhẹ (~5–10 MB), chạy **offline 100%** ngay từ ổ cứng với đầy đủ:
+          - Dịch Việt/Anh ↔ Pháp & phân tích ngữ cảnh từng từ, cấu trúc ngữ pháp
+          - Từ điển chuẩn quốc tế **CEFR A1–C2 (500 từ)** + tra cứu trực tuyến Wiktionary
+          - **Động từ & Chia thì** (30 động từ A1 cốt lõi + 49 động từ mở rộng, 7 thì × 6 ngôi + IPA, 4 mức đánh giá & kéo động từ mới từ Wiktionary)
+          - Cẩm nang đối đáp & 4 mini-game ôn tập hằng ngày (Flashcard SRS, Ghép câu, Thử thách đối đáp, Nối cặp)
+
+          ### Cách cài đặt / chạy trên Windows 10 & 11
+          1. **Khuyên dùng:** Tải **`Atelier-Francais-Setup-Windows-x64.exe`** → nhấp đúp để cài đặt (tạo sẵn biểu tượng Desktop & Start Menu, không cần quyền Admin).
+          2. **Chạy ngay không cần cài (Portable):** Tải **`Atelier-Francais-Portable-Windows-x64.exe`** → nhấp đúp để mở ngay.
+          3. *(Lưu ý Windows SmartScreen)*: Nếu lần đầu mở hiện cảnh báo xanh *"Windows protected your PC"*, bấm **More info (Thông tin thêm) → Run anyway (Vẫn chạy)**.
+          '@
+          $notes = ($notes -replace "(?m)^          ", "") + "`n`n*Tự động đóng gói từ commit ``$env:COMMIT_SHA``.*"
+          Set-Content -Path "release-notes.md" -Value $notes -Encoding UTF8
+
+          $ErrorActionPreference = 'Continue'
+          gh release view $tag *> $null
+          $releaseExists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = 'Stop'
+
+          if ($releaseExists) {
+            gh release edit $tag --title "Atelier Français — Windows App (Tauri)" --notes-file "release-notes.md" --target $env:COMMIT_SHA
+            if ($LASTEXITCODE -ne 0) { throw "gh release edit failed" }
+            gh release upload $tag release-assets/* --clobber
+            if ($LASTEXITCODE -ne 0) { throw "gh release upload failed" }
+          } else {
+            gh release create $tag release-assets/* --title "Atelier Français — Windows App (Tauri)" --notes-file "release-notes.md" --latest
+            if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
+          }

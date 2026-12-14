@@ -1,0 +1,15 @@
+{
+  "name": "atelier-francais-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atelier Français — Windows Desktop App (Tauri v2)",
+  "scripts": {
+    "prepare-dist": "node prepare-dist.mjs",
+    "tauri": "tauri",
+    "dev": "node prepare-dist.mjs && tauri dev",
+    "build": "node prepare-dist.mjs && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  }
+}

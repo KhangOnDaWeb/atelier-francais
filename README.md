@@ -3,6 +3,7 @@
 Ứng dụng web tĩnh (HTML / CSS / JavaScript thuần), chạy trực tiếp trên trình duyệt mà không cần cài đặt thư viện hay backend.
 
 🌐 **Trang web trực tuyến (GitHub Pages):** https://khangondaweb.github.io/atelier-francais/
+🪟 **Tải bản ứng dụng Windows (Tauri ~5–10 MB, chạy offline 100%):** https://github.com/KhangOnDaWeb/atelier-francais/releases/latest
 
 ## Tính năng chính
 - **Dịch & Phân tích câu (VI / EN ↔ FR):** Dịch trực tiếp trên màn hình, nhấp vào từng từ tiếng Pháp để xem từ gốc, từ loại, hình thái chia và ngữ cảnh sử dụng; nhận diện cấu trúc ngữ pháp tiếng Pháp kèm gợi ý cách đáp lời.
@@ -18,7 +19,17 @@
 - **Ôn tập hằng ngày & Mini-game:** Flashcard lặp lại ngắt quãng (SRS), Ghép câu ngữ pháp, Thử thách Đối đáp và Nối cặp siêu tốc.
 - **Song ngữ Việt / Anh & chế độ Sáng / Tối.**
 
-## Cách chạy trên máy tính cá nhân
+## Ứng dụng Windows (Tauri v2)
+- Tải trực tiếp bản cài đặt **`Atelier-Francais-Setup-Windows-x64.exe`** hoặc bản chạy ngay không cần cài **`Atelier-Francais-Portable-Windows-x64.exe`** tại mục [Releases](https://github.com/KhangOnDaWeb/atelier-francais/releases/latest) (tự động đóng gói bởi GitHub Actions trên `windows-latest`).
+- Lần đầu mở trên Windows nếu hiện cảnh báo SmartScreen (*"Windows protected your PC"*), chọn **More info → Run anyway**.
+- Tự build trên máy Windows (cần Node.js 22 + Rust + WebView2):
+  ```bash
+  cd desktop
+  npm install
+  npm run build
+  ```
+
+## Cách chạy bản web trên máy tính cá nhân
 
 Mở Terminal / PowerShell trong thư mục `atelier-francais` và chạy một trong hai lệnh sau (khuyên dùng server cục bộ để trình duyệt tải được đầy đủ 500 từ và kho động từ từ thư mục `data/`):
 

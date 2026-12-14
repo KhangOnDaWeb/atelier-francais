@@ -1,0 +1,13 @@
+# Dependencies & build outputs
+desktop/node_modules/
+desktop/dist/
+desktop/src-tauri/target/
+
+# Python cache
+__pycache__/
+*.pyc
+scripts/__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
