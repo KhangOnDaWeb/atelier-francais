@@ -1359,3 +1359,238 @@ select.select-input {
   line-height: 1.55;
 }
 
+/* Verbs & Conjugation View */
+.aux-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--navy-soft);
+  color: var(--navy);
+}
+
+.aux-badge.aux-etre {
+  background: var(--terracotta-soft);
+  color: var(--terracotta);
+}
+
+.mastery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.mastery-0 { background: var(--bg-subtle); color: var(--ink-muted); border-color: var(--border); }
+.mastery-1 { background: var(--ochre-soft); color: var(--ochre); border-color: transparent; }
+.mastery-2 { background: var(--navy-soft); color: var(--navy); border-color: transparent; }
+.mastery-3 { background: var(--sage-soft); color: var(--sage); border-color: transparent; }
+
+.conj-table {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.conj-row {
+  display: grid;
+  grid-template-columns: 118px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.conj-row:hover {
+  border-color: var(--navy);
+  background: var(--surface-elevated);
+}
+
+@media (max-width: 600px) {
+  .conj-row {
+    grid-template-columns: 92px 1fr auto;
+  }
+  .conj-row .conj-ipa {
+    grid-column: 1 / -1;
+    margin-top: -4px;
+  }
+}
+
+.conj-pron {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 3px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.conj-full {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.conj-verb-hl {
+  color: var(--navy);
+}
+
+.conj-ipa {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.all-tenses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tense-mini-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  padding: 11px 13px;
+}
+
+.tense-mini-card h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tense-mini-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 13.5px;
+}
+
+.tense-mini-row:last-child {
+  border-bottom: none;
+}
+
+.mastery-eval-box {
+  margin-top: 16px;
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.mastery-rating-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .mastery-rating-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mastery-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.14s ease;
+}
+
+.mastery-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.mastery-btn.active-0 { border-color: var(--border-strong); background: var(--bg-subtle); color: var(--ink); }
+.mastery-btn.active-1 { border-color: var(--ochre); background: var(--ochre-soft); color: var(--ochre); }
+.mastery-btn.active-2 { border-color: var(--navy); background: var(--navy-soft); color: var(--navy); }
+.mastery-btn.active-3 { border-color: var(--sage); background: var(--sage-soft); color: var(--sage); }
+
+/* Conjugation Drill */
+.drill-prompt-box {
+  text-align: center;
+  padding: 22px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  margin: 14px 0;
+}
+
+.drill-subject-line {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.drill-blank {
+  display: inline-block;
+  min-width: 110px;
+  border-bottom: 2.5px solid var(--navy);
+  color: var(--navy);
+  padding: 0 8px;
+}
+
+.drill-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.accent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.accent-key {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.12s ease;
+}
+
+.accent-key:hover {
+  border-color: var(--navy);
+  background: var(--navy-soft);
+}
+
+

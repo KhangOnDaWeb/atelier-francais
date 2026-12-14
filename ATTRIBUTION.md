@@ -19,16 +19,16 @@
 
 ---
 
-## 2. Wiktionary (Định nghĩa tiếng Việt, tiếng Anh, phiên âm IPA & ví dụ)
+## 2. Wiktionary (Định nghĩa tiếng Việt, tiếng Anh, phiên âm IPA, ví dụ & Bảng chia động từ)
 
 - **Nguồn:**
+  - Wiktionary tiếng Pháp (bao gồm các trang `Conjugaison:français/*` cho bảng chia động từ 7 thì & IPA): https://fr.wiktionary.org/
   - Wiktionary tiếng Việt: https://vi.wiktionary.org/
   - Wiktionary tiếng Anh: https://en.wiktionary.org/
-  - Wiktionary tiếng Pháp: https://fr.wiktionary.org/
 - **Giấy phép:** [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
 - **Ghi chú nguồn bổ sung (tiếng Việt):** Nhiều mục từ Pháp–Việt trên `vi.wiktionary.org` được kế thừa từ **Free Vietnamese Dictionary Project (FVDP)** của Hồ Ngọc Đức (`{{R:FVDP}}`).
 - **Tác giả:** Cộng đồng biên tập viên Wiktionary (xem lịch sử đóng góp tại liên kết từng mục từ trong ứng dụng).
-- Theo điều khoản **CC BY-SA 4.0**, các tệp dữ liệu từ điển trích xuất tại thư mục `data/` (`dict-A1.json` – `dict-C2.json`) cũng được phát hành theo giấy phép **CC BY-SA 4.0** kèm liên kết trực tiếp về trang mục từ Wiktionary gốc.
+- Theo điều khoản **CC BY-SA 4.0**, các tệp dữ liệu trích xuất tại thư mục `data/` (`dict-A1.json` – `dict-C2.json` và `verbs.json`) cũng được phát hành theo giấy phép **CC BY-SA 4.0** kèm liên kết trực tiếp về trang mục từ Wiktionary gốc.
 
 ---
 

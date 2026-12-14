@@ -23,10 +23,11 @@
       </div>
 
       <nav class="nav-tabs" aria-label="Điều hướng chính">
-        <button class="nav-tab active" data-nav="translator" id="nav-translator">Dịch &amp; Phân tích câu</button>
+        <button class="nav-tab active" data-nav="translator" id="nav-translator">Dịch &amp; Phân tích</button>
         <button class="nav-tab" data-nav="dictionary" id="nav-dictionary">Từ điển A1–C2</button>
-        <button class="nav-tab" data-nav="scenarios" id="nav-scenarios">Cấp độ &amp; Đối đáp</button>
-        <button class="nav-tab" data-nav="practice" id="nav-practice">Ôn tập &amp; Trò chơi</button>
+        <button class="nav-tab" data-nav="verbs" id="nav-verbs">Động từ &amp; Chia thì</button>
+        <button class="nav-tab" data-nav="scenarios" id="nav-scenarios">Đối đáp</button>
+        <button class="nav-tab" data-nav="practice" id="nav-practice">Ôn tập</button>
       </nav>
 
       <div class="topbar-controls">
@@ -114,6 +115,41 @@
       </div>
     </section>
 
+    <!-- VIEW 2B: VERBS & CONJUGATION TRAINER -->
+    <section class="view-panel" id="view-verbs" aria-labelledby="verbs-title">
+      <div class="section-header">
+        <h2 id="verbs-title">Động từ tiếng Pháp &amp; Chia thì theo chủ ngữ</h2>
+        <p id="verbs-subtitle"></p>
+      </div>
+
+      <div class="progress-banner" id="verbs-stats"></div>
+      <div class="subtabs" id="verbs-mode-tabs"></div>
+
+      <div id="verbs-explorer-pane">
+        <div class="filter-bar">
+          <div class="filter-row">
+            <input type="search" id="verb-search" class="search-input" />
+            <button type="button" class="btn btn-primary btn-sm" id="verb-pull-btn">🌐 Kéo từ Wiktionary</button>
+            <span class="muted" id="verb-count" style="font-size:13px;font-weight:600;"></span>
+          </div>
+          <div class="filter-row">
+            <div class="pill-group" id="verb-scope-pills"></div>
+          </div>
+          <div class="filter-row">
+            <div class="pill-group" id="verb-group-pills"></div>
+            <div class="pill-group" id="verb-mastery-pills"></div>
+          </div>
+        </div>
+
+        <div class="dict-layout">
+          <div class="dict-list" id="verb-list"></div>
+          <div class="dict-detail" id="verb-detail"></div>
+        </div>
+      </div>
+
+      <div id="verbs-drill-pane" hidden></div>
+    </section>
+
     <!-- VIEW 3: SPEECH LEVELS & RESPONSE GUIDE -->
     <section class="view-panel" id="view-scenarios" aria-labelledby="scenarios-title">
       <div class="section-header">
@@ -157,6 +193,7 @@
 
   <script src="data.js"></script>
   <script src="translator.js"></script>
+  <script src="verbs.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

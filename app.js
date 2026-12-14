@@ -8,19 +8,22 @@ function todayKey() {
 }
 
 function loadProgress() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return {
+  const defaults = {
     uiLang: 'vi',
     theme: 'light',
     savedIds: ['bonjour', 'vouloir', 'bien-que', 'nuancer', 'apprehender'],
     mastery: {},       // { [dictId]: { box: 1..4, nextDue: timestamp } }
+    verbMastery: {},   // { [verbId]: 0..3 }
+    customVerbs: [],   // user-pulled verbs from Wiktionary
     dailyXp: {},       // { 'YYYY-MM-DD': number }
     reviewedToday: {}, // { 'YYYY-MM-DD': number }
     matchBest: 0
   };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return { ...defaults, ...JSON.parse(raw) };
+  } catch {}
+  return defaults;
 }
 
 function saveProgress() {
@@ -1800,9 +1803,10 @@ function renderCreditsModal() {
 
     <div class="credit-item">
       <h4>2. Wiktionary (vi · en · fr) &amp; FVDP</h4>
-      <p>Cung cấp định nghĩa tiếng Việt, tiếng Anh, phiên âm IPA, ví dụ và tính năng tra cứu trực tuyến. Nhiều mục từ Pháp–Việt trên <code>vi.wiktionary.org</code> kế thừa từ <strong>Free Vietnamese Dictionary Project (FVDP)</strong> của Hồ Ngọc Đức.</p>
+      <p>Cung cấp định nghĩa tiếng Việt, tiếng Anh, phiên âm IPA, ví dụ, tính năng tra cứu trực tuyến và <strong>bảng chia động từ tiếng Pháp (<code>Conjugaison:français/*</code> trên <code>fr.wiktionary.org</code>)</strong>. Nhiều mục từ Pháp–Việt trên <code>vi.wiktionary.org</code> kế thừa từ <strong>Free Vietnamese Dictionary Project (FVDP)</strong> của Hồ Ngọc Đức.</p>
       <p><strong>Giấy phép:</strong> Creative Commons Attribution-ShareAlike 4.0 International (<strong>CC BY-SA 4.0</strong>). Dữ liệu trích xuất tại thư mục <code>data/</code> được chia sẻ theo cùng giấy phép kèm liên kết trực tiếp tới trang mục từ gốc.</p>
       <div class="source-links">
+        <a class="ext-link" href="https://fr.wiktionary.org/" target="_blank" rel="noopener noreferrer">fr.wiktionary.org ↗</a>
         <a class="ext-link" href="https://vi.wiktionary.org/" target="_blank" rel="noopener noreferrer">vi.wiktionary.org ↗</a>
         <a class="ext-link" href="https://en.wiktionary.org/" target="_blank" rel="noopener noreferrer">en.wiktionary.org ↗</a>
         <a class="ext-link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 ↗</a>
@@ -1810,13 +1814,13 @@ function renderCreditsModal() {
     </div>
 
     <div class="credit-item">
-      <h4>3. 72 mục từ "Tuyển chọn" &amp; Hỗ trợ dịch trực tuyến</h4>
-      <p>72 mục từ Tuyển chọn (12 từ/cấp độ A1–C2), bảng so sánh 3 sắc thái (<em>Familier · Courant · Soutenu</em>) và hướng dẫn đối đáp được biên soạn riêng cho Atelier Français. Tùy chọn dịch câu tự do trực tuyến sử dụng <strong>MyMemory Translation API</strong> khi người dùng chủ động bật.</p>
+      <h4>3. 72 mục từ "Tuyển chọn", 30 động từ A1 cốt lõi &amp; Hỗ trợ dịch trực tuyến</h4>
+      <p>72 mục từ Tuyển chọn (12 từ/cấp độ A1–C2), bảng so sánh 3 sắc thái (<em>Familier · Courant · Soutenu</em>), hướng dẫn đối đáp và ghi chú học tập cho 30 động từ A1 được biên soạn riêng cho Atelier Français. Tùy chọn dịch câu tự do trực tuyến sử dụng <strong>MyMemory Translation API</strong> khi người dùng chủ động bật.</p>
     </div>
   ` : `
     <div class="credit-item">
       <h4>1. FLELex / Beacco (CENTAL — UCLouvain)</h4>
-      <p>Provides international <strong>CEFR A1–C2</strong> proficiency grading, part-of-speech tags, and corpus frequencies for the 428 expanded lexicon entries (<code>FleLex_TT_Beacco.tsv</code>).</p>
+      <p>Provides international <strong>CEFR A1–C2</strong> proficiency grading, part-of-speech tags, and corpus frequencies for the 428 expanded lexicon entries and extended verbs (<code>FleLex_TT_Beacco.tsv</code>).</p>
       <p><strong>Citations:</strong> François, T., Gala, N., Watrin, P. &amp; Fairon, C. (2014). <em>FLELex: a graded lexical resource for French foreign learners</em>, LREC 2014. · Pintard, A. &amp; François, T. (2020), READI Workshop, pp. 85–92.</p>
       <p><strong>Terms:</strong> Free for research and teaching with scholarly attribution.</p>
       <div class="source-links">
@@ -1826,9 +1830,10 @@ function renderCreditsModal() {
 
     <div class="credit-item">
       <h4>2. Wiktionary (vi · en · fr) &amp; FVDP</h4>
-      <p>Provides Vietnamese and English glosses, French IPA pronunciations, usage examples, and live online lookups. Many French–Vietnamese entries on <code>vi.wiktionary.org</code> derive from Hồ Ngọc Đức’s <strong>Free Vietnamese Dictionary Project (FVDP)</strong>.</p>
-      <p><strong>License:</strong> Creative Commons Attribution-ShareAlike 4.0 International (<strong>CC BY-SA 4.0</strong>). Extracted dictionary files under <code>data/</code> are redistributed under CC BY-SA 4.0 with per-entry links to source pages.</p>
+      <p>Provides Vietnamese and English glosses, French IPA pronunciations, usage examples, live lookups, and <strong>French verb conjugation tables (<code>Conjugaison:français/*</code> on <code>fr.wiktionary.org</code>)</strong>. Many French–Vietnamese entries on <code>vi.wiktionary.org</code> derive from Hồ Ngọc Đức’s <strong>Free Vietnamese Dictionary Project (FVDP)</strong>.</p>
+      <p><strong>License:</strong> Creative Commons Attribution-ShareAlike 4.0 International (<strong>CC BY-SA 4.0</strong>). Extracted dictionary and verb files under <code>data/</code> are redistributed under CC BY-SA 4.0 with per-entry links to source pages.</p>
       <div class="source-links">
+        <a class="ext-link" href="https://fr.wiktionary.org/" target="_blank" rel="noopener noreferrer">fr.wiktionary.org ↗</a>
         <a class="ext-link" href="https://vi.wiktionary.org/" target="_blank" rel="noopener noreferrer">vi.wiktionary.org ↗</a>
         <a class="ext-link" href="https://en.wiktionary.org/" target="_blank" rel="noopener noreferrer">en.wiktionary.org ↗</a>
         <a class="ext-link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 ↗</a>
@@ -1836,8 +1841,8 @@ function renderCreditsModal() {
     </div>
 
     <div class="credit-item">
-      <h4>3. 72 Featured Entries &amp; Optional Translation Assist</h4>
-      <p>The 72 Featured entries (12 per CEFR tier A1–C2), speech-register ladders (<em>Familier · Courant · Soutenu</em>), and French response guides were authored specifically for Atelier Français. Optional free-form online translation uses the <strong>MyMemory Translation API</strong> when explicitly enabled.</p>
+      <h4>3. 72 Featured Entries, 30 Core A1 Verbs &amp; Optional Translation Assist</h4>
+      <p>The 72 Featured entries (12 per CEFR tier A1–C2), speech-register ladders (<em>Familier · Courant · Soutenu</em>), French response guides, and learner notes for the 30 core A1 verbs were authored specifically for Atelier Français. Optional free-form online translation uses the <strong>MyMemory Translation API</strong> when explicitly enabled.</p>
     </div>
   `;
 }
@@ -1864,6 +1869,8 @@ function updateHeaderStats() {
   document.getElementById('header-streak').textContent = `🔥 ${getStreakDays()} ${dict.daysUnit} · ${getTodayXp()} XP`;
   document.querySelector('[data-nav="translator"]').textContent = dict.navTranslator;
   document.querySelector('[data-nav="dictionary"]').textContent = dict.navDictionary;
+  const verbsNav = document.querySelector('[data-nav="verbs"]');
+  if (verbsNav) verbsNav.textContent = dict.navVerbs;
   document.querySelector('[data-nav="scenarios"]').textContent = dict.navScenarios;
   document.querySelector('[data-nav="practice"]').textContent = dict.navPractice;
 
@@ -1902,6 +1909,7 @@ function switchView(viewId) {
 function renderCurrentView() {
   if (state.view === 'translator') renderTranslatorView();
   else if (state.view === 'dictionary') renderDictionaryView();
+  else if (state.view === 'verbs') renderVerbsView();
   else if (state.view === 'scenarios') renderScenariosView();
   else renderPracticeView();
 }
@@ -1917,6 +1925,8 @@ function initApp() {
   document.querySelectorAll('[data-nav]').forEach(btn => {
     btn.addEventListener('click', () => switchView(btn.dataset.nav));
   });
+
+  if (typeof initVerbsModule === 'function') initVerbsModule();
 
   // UI Language Switch (VI default | EN)
   document.querySelectorAll('[data-ui-lang]').forEach(btn => {
